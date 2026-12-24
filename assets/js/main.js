@@ -146,21 +146,11 @@
     });
   });
 
-  /* Home hero film: plays muted on a loop, with a pause control; stays still for reduced motion */
+  /* Home hero film: plays muted on a loop; stays still for reduced motion */
   const film = $("[data-hero-film]");
-  const filmBtn = $("[data-film-toggle]");
-  if (film && filmBtn) {
-    const show = () => {
-      const paused = film.paused;
-      filmBtn.textContent = paused ? "Play video" : "Pause video";
-      filmBtn.setAttribute("aria-pressed", String(paused));
-    };
-    film.addEventListener("play", show);
-    film.addEventListener("pause", show);
-    filmBtn.addEventListener("click", () => (film.paused ? film.play() : film.pause()));
+  if (film) {
     if (calm) { film.removeAttribute("autoplay"); film.pause(); }
-    else film.play().catch(show);
-    show();
+    else film.play().catch(() => {});
   }
 
   /* Walk-through film loads only when asked for */

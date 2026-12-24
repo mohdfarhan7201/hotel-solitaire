@@ -75,8 +75,6 @@ p{margin:0 0 1em}
 .slide.on{opacity:1}
 .slide img,.page-hero .bg{width:100%;height:100%;object-fit:cover}
 .hero-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film-toggle{position:absolute;z-index:2;right:1.3rem;bottom:2rem;min-height:40px;padding:.4rem 1rem;border:1px solid rgba(241,214,132,.6);border-radius:99px;background:rgba(24,2,3,.55);color:var(--gold-soft);font:500 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-@media (max-width:640px){.film-toggle{top:auto;bottom:1.5rem;right:1rem;min-height:36px;padding:.35rem .85rem;font-size:.7rem}}
 .slide.on img{animation:drift 9s ease-out both}
 @keyframes drift{from{transform:scale(1.09)}to{transform:scale(1)}}
 .hero::after,.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,2,3,.93),rgba(24,2,3,.45) 45%,rgba(24,2,3,.28))}
