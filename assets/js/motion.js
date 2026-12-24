@@ -321,22 +321,6 @@
 
   /* ---------- Pointer effects ---------- */
   if (fine) {
-    const cursor = document.createElement("div");
-    cursor.className = "cursor";
-    cursor.setAttribute("aria-hidden", "true");
-    document.body.append(cursor);
-    const cx = gsap.quickTo(cursor, "x", { duration: 0.35 });
-    const cy = gsap.quickTo(cursor, "y", { duration: 0.35 });
-    addEventListener("pointermove", (ev) => {
-      cx(ev.clientX); cy(ev.clientY);
-      const t = ev.target;
-      cursor.classList.toggle("show", !t.closest("input, select, textarea, iframe, video, dialog"));
-      const view = !!t.closest(".tile, .venue");
-      cursor.classList.toggle("view", view);
-      cursor.classList.toggle("link", !view && !!t.closest("a, button, summary"));
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => cursor.classList.remove("show"));
-
     $$(".btn, .play, .float-wa").forEach((el) => {
       const x = gsap.quickTo(el, "x", { duration: 0.4 });
       const y = gsap.quickTo(el, "y", { duration: 0.4 });
